@@ -1,7 +1,5 @@
-"use client"
-
 import { useState } from "react"
-import Link from "next/link"
+import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -30,7 +28,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md space-y-6">
         {/* Logo */}
         <div className="flex flex-col items-center space-y-2">
-          <Link href="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary">
               <span className="text-2xl font-bold text-primary-foreground">H</span>
             </div>
@@ -58,7 +56,7 @@ export default function ForgotPasswordPage() {
                   </p>
                 </div>
                 <Button variant="outline" className="w-full" asChild>
-                  <Link href="/login">
+                  <Link to="/login">
                     <ArrowLeft className="mr-2 h-4 w-4" />
                     Back to Sign In
                   </Link>
@@ -89,7 +87,7 @@ export default function ForgotPasswordPage() {
         {!isSubmitted && (
           <p className="text-center text-sm text-muted-foreground">
             Remember your password?{" "}
-            <Link href="/login" className="font-medium text-primary hover:underline">
+            <Link to="/login" className="font-medium text-primary hover:underline">
               Sign in
             </Link>
           </p>

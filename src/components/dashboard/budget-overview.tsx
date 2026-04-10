@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
-import Link from "next/link"
+import { Link } from "react-router-dom"
 
 const budgets = [
   { name: "Food & Dining", spent: 480, budget: 600, color: "bg-chart-1" },
@@ -20,7 +20,7 @@ export function BudgetOverview() {
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-lg font-semibold text-card-foreground">Budget Overview</CardTitle>
         <Button variant="ghost" size="sm" asChild>
-          <Link href="/dashboard/budgets" className="text-primary">
+          <Link to="/dashboard/budgets" className="text-primary">
             Manage <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </Button>

@@ -11,7 +11,7 @@ import {
   Briefcase,
   ArrowRight,
 } from "lucide-react"
-import Link from "next/link"
+import { Link } from "react-router-dom"
 
 const transactions = [
   {
@@ -62,7 +62,7 @@ export function RecentTransactions() {
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-lg font-semibold text-card-foreground">Recent Transactions</CardTitle>
         <Button variant="ghost" size="sm" asChild>
-          <Link href="/dashboard/transactions" className="text-primary">
+          <Link to="/dashboard/transactions" className="text-primary">
             View all <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </Button>

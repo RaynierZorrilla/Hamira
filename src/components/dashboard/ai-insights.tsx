@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Bot, Lightbulb, TrendingUp, AlertTriangle, ArrowRight } from "lucide-react"
-import Link from "next/link"
+import { Link } from "react-router-dom"
 
 const insights = [
   {
@@ -47,7 +47,7 @@ export function AIInsights() {
           <CardTitle className="text-lg font-semibold text-card-foreground">AI Insights</CardTitle>
         </div>
         <Button variant="ghost" size="sm" asChild>
-          <Link href="/dashboard/assistant" className="text-primary">
+          <Link to="/dashboard/assistant" className="text-primary">
             Chat with AI <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </Button>

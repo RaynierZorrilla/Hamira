@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import {
   BarChart3,
@@ -49,7 +49,7 @@ export default function HomePage() {
       {/* Navigation */}
       <header className="fixed top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
               <span className="text-lg font-bold text-primary-foreground">H</span>
             </div>
@@ -57,10 +57,10 @@ export default function HomePage() {
           </Link>
           <div className="flex items-center gap-4">
             <Button variant="ghost" asChild>
-              <Link href="/login">Sign In</Link>
+              <Link to="/login">Sign In</Link>
             </Button>
             <Button asChild>
-              <Link href="/register">Get Started</Link>
+              <Link to="/register">Get Started</Link>
             </Button>
           </div>
         </div>
@@ -80,13 +80,13 @@ export default function HomePage() {
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button size="lg" asChild>
-                <Link href="/register">
+                <Link to="/register">
                   Start Free Today
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/login">Sign In to Dashboard</Link>
+                <Link to="/login">Sign In to Dashboard</Link>
               </Button>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function HomePage() {
             </p>
             <div className="mt-8">
               <Button size="lg" asChild>
-                <Link href="/register">
+                <Link to="/register">
                   Get Started for Free
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
