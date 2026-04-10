@@ -6,11 +6,15 @@ import { cn } from "@/lib/utils"
 
 export function DashboardLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   return (
     <div className="min-h-screen bg-background">
       <div className="hidden lg:block">
-        <Sidebar />
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggle={() => setSidebarCollapsed((c) => !c)}
+        />
       </div>
 
       {mobileMenuOpen && (
@@ -19,12 +23,21 @@ export function DashboardLayout() {
           onClick={() => setMobileMenuOpen(false)}
         >
           <div onClick={(e) => e.stopPropagation()}>
-            <Sidebar />
+            <Sidebar
+              collapsed={false}
+              onToggle={() => setMobileMenuOpen(false)}
+              showCollapseControl={false}
+            />
           </div>
         </div>
       )}
 
-      <div className={cn("min-h-screen transition-all duration-300 lg:ml-64")}>
+      <div
+        className={cn(
+          "min-h-screen transition-all duration-300",
+          sidebarCollapsed ? "lg:ml-20" : "lg:ml-64"
+        )}
+      >
         <TopNavbar onMenuClick={() => setMobileMenuOpen(true)} />
         <main className="p-4 lg:p-6">
           <Outlet />

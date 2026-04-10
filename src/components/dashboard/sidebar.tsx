@@ -13,7 +13,6 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -28,9 +27,19 @@ const bottomNavItems = [
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ]
 
-export function Sidebar() {
+type SidebarProps = {
+  collapsed: boolean
+  onToggle: () => void
+  /** Oculta el botón de colapsar (drawer móvil siempre expandido) */
+  showCollapseControl?: boolean
+}
+
+export function Sidebar({
+  collapsed,
+  onToggle,
+  showCollapseControl = true,
+}: SidebarProps) {
   const { pathname } = useLocation()
-  const [collapsed, setCollapsed] = useState(false)
 
   return (
     <aside
@@ -113,19 +122,22 @@ export function Sidebar() {
         </button>
       </div>
 
-      {/* Collapse toggle */}
-      <Button
-        variant="ghost"
-        size="icon"
-        className="absolute -right-3 top-20 h-6 w-6 rounded-full border border-sidebar-border bg-sidebar text-sidebar-foreground shadow-md hover:bg-sidebar-accent"
-        onClick={() => setCollapsed(!collapsed)}
-      >
-        {collapsed ? (
-          <ChevronRight className="h-3 w-3" />
-        ) : (
-          <ChevronLeft className="h-3 w-3" />
-        )}
-      </Button>
+      {showCollapseControl && (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="absolute -right-3 top-20 h-6 w-6 rounded-full border border-sidebar-border bg-sidebar text-sidebar-foreground shadow-md hover:bg-sidebar-accent"
+          onClick={onToggle}
+          type="button"
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          {collapsed ? (
+            <ChevronRight className="h-3 w-3" />
+          ) : (
+            <ChevronLeft className="h-3 w-3" />
+          )}
+        </Button>
+      )}
     </aside>
   )
 }
